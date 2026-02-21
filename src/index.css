@@ -1,0 +1,186 @@
+/* ============================================================
+   index.css  —  Global styles & responsive breakpoints
+   ============================================================ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgba(128,128,128,0.30); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.50); }
+
+/* ── Selection highlight ── */
+::selection { background: rgba(99,102,241,0.28); color: inherit; }
+
+/* ── Focus rings (accessibility) ── */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   RESPONSIVE LAYOUT
+   Desktop  >= 768px : sidebar + dock visible, mobile-nav hidden
+   Mobile   < 768px  : sidebar + dock hidden, mobile-nav visible
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .sidebar     { display: flex !important; }
+  .dock-wrap   { display: block !important; }
+  .mobile-nav  { display: none !important; }
+  .menu-items  { display: flex !important; }
+  .menu-time   { display: inline !important; }
+}
+
+@media (max-width: 767px) {
+  .sidebar     { display: none !important; }
+  .dock-wrap   { display: none !important; }
+  .mobile-nav  { display: flex !important; }
+  .menu-items  { display: none !important; }
+  .menu-time   { display: none !important; }
+}
+
+/* ── Skill bars ── */
+.skill-bar-track {
+  background: rgba(128,128,128,0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+  height: 6px;
+}
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  font-family: -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover  { opacity: 0.88; }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg,#a855f7,#ec4899); color:#fff; box-shadow: 0 4px 16px rgba(168,85,247,0.30); }
+.btn-ghost   { background: rgba(128,128,128,0.10); color: inherit; border: 1px solid rgba(128,128,128,0.20); }
+
+/* ── Animations ── */
+@keyframes ring-spin   { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes pulse-dot   { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(.82)} }
+@keyframes fade-in-up  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* ============================================================
+   LIGHT MODE — force dark text inside all window content
+   This fixes white-text-on-white-background in light mode.
+   The [data-theme="light"] attribute is set by MacOSWindow.jsx
+   ============================================================ */
+
+[data-theme="light"] {
+  color: #1a1a2e !important;
+  background: #ffffff;
+}
+
+/* Every element inside a light window gets dark text */
+[data-theme="light"] * {
+  color: #1a1a2e;
+  border-color: rgba(0, 0, 0, 0.10);
+}
+
+/* Exceptions — keep coloured elements their own colour */
+[data-theme="light"] button,
+[data-theme="light"] a,
+[data-theme="light"] .badge,
+[data-theme="light"] .tech-badge,
+[data-theme="light"] [style*="color:#"],
+[data-theme="light"] [style*="color: #"] {
+  color: inherit;
+}
+
+/* Headings */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5 {
+  color: #0f172a;
+}
+
+/* Paragraph / body text */
+[data-theme="light"] p,
+[data-theme="light"] span,
+[data-theme="light"] li {
+  color: #374151;
+}
+
+/* Labels / muted text */
+[data-theme="light"] .text-muted,
+[data-theme="light"] small {
+  color: #6b7280;
+}
+
+/* Input fields */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  color: #1a1a2e;
+  background: #f8fafc;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Cards / panels inside windows */
+[data-theme="light"] [style*="background: rgba(255,255,255,0.05)"],
+[data-theme="light"] [style*="background: rgba(255,255,255,0.08)"],
+[data-theme="light"] [style*="background: rgba(255,255,255,0.06)"],
+[data-theme="light"] [style*="background: rgba(255,255,255,0.03)"] {
+  background: rgba(0,0,0,0.04) !important;
+}
+
+/* Dark bg panels in dark theme — flip to light */
+[data-theme="light"] [style*="background: rgba(0,0,0,0.2)"],
+[data-theme="light"] [style*="background: rgba(0,0,0,0.3)"],
+[data-theme="light"] [style*="background: rgba(0,0,0,0.4)"] {
+  background: rgba(0,0,0,0.05) !important;
+}
+
+/* Terminal — keep dark even in light mode */
+[data-theme="light"] .terminal-body {
+  color: #a8ff78 !important;
+  background: #1a1a2e !important;
+}
+[data-theme="light"] .terminal-body * {
+  color: inherit !important;
+}
